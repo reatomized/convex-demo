@@ -97,8 +97,10 @@ await I.see(role('alert'))
 
 Locator modifiers: `.wait()` (element will appear), `.all()` (collection),
 `.maybe()` (nullable optional lookup), `.within(container)` (scope to a
-locator/`HTMLElement`), `.within('global')` (escape the current scope — used for
-global toasts).
+locator/`HTMLElement`).
+
+Locators search the story document's body by default, so they find portalled
+dialogs, menus, and toasts.
 
 ### Scoping
 
@@ -115,7 +117,9 @@ await I.scope(role('main'), async () => {
 })
 ```
 
-Toasts live in a global toaster, so assert them with `.within('global')`.
+Toasts live in a global toaster outside these regions. Assert them outside
+`I.scope` / `I.within`, or leave the active scope with
+`.within(document.body)`.
 
 **Accessible-name gaps.** A few controls legitimately lack an accessible name
 (e.g. the connection search input has only a placeholder, the detail back-link).
@@ -276,7 +280,7 @@ runner configured.
 
 - Story initializes the actor in `loaders` and uses the preview-factory format.
 - Locators use roles + accessible names; feature assertions are scoped; toasts
-  use `.within('global')`.
+  are asserted outside the active scope.
 - Async assertions wait on lifecycle (`waitExit` / `.wait()` / `retryTo`), never
   sleeps; persistent-loading stories assert loading UI.
 - MSW overrides replace a single handler in `beforeEach`; defaults stay intact.
