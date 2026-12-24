@@ -45,7 +45,7 @@
 		"better-auth": "1.6.33",
 		"convex": "^1.49.0",
 		"idb-keyval": "^6.2.1",
-		"kahraman": "^0.5.3",
+		"kahraman": "^0.6.0",
 		"lucide-react": "^1.21.0",
 		"msw": "2.15.0",
 		"react": "^19.2.7",
